@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Campaign</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        form { background: white; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        label { display: block; margin: 15px 0 5px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 3px; }
+        textarea { min-height: 100px; }
+        .btn { background: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 3px; cursor: pointer; }
+        .btn:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <h1>Create Training Campaign</h1>
+    <form method="POST">
+        <label>Campaign Name:</label>
+        <input type="text" name="name" required>
+        
+        <label>Target Emails (one per line):</label>
+        <textarea name="emails" required placeholder="employee1@company.com&#10;employee2@company.com"></textarea>
+        
+        <label>Email Template:</label>
+        <select name="template">
+            <option value="security_update">Security Update Required</option>
+            <option value="password_reset">Password Reset Request</option>
+            <option value="invoice">Urgent Invoice</option>
+        </select>
+        
+        <br><br>
+        <button type="submit" class="btn">Create Campaign</button>
+        <a href="/campaigns">Cancel</a>
+    </form>
+</body>
+</html>
